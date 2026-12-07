@@ -30,9 +30,9 @@ describe("the hill data", () => {
     expect(Object.fromEntries(hillLists.map((l) => [l.id, l.hillIds.length]))).toEqual({
       munros: 282,
       wainwrights: 214,
+      nuttalls: 442,
       "welsh-3000s": 15,
       ethels: 95,
-      "yorkshire-three-peaks": 3,
       "dales-30": 30,
     });
   });
@@ -60,8 +60,8 @@ describe("the hill data", () => {
   it("has the landmarks where they should be", () => {
     expect(byName("Ben Nevis").metres).toBeGreaterThan(1344);
     expect(listsContaining(byName("Ben Nevis").id).map((l) => l.id)).toEqual(["munros"]);
-    expect(listsContaining(byName("Scafell Pike").id).map((l) => l.id)).toEqual(["wainwrights"]);
-    expect(listsContaining(byName("Snowdon").id).map((l) => l.id)).toEqual(["welsh-3000s"]);
+    expect(listsContaining(byName("Scafell Pike").id).map((l) => l.id)).toEqual(["wainwrights", "nuttalls"]);
+    expect(listsContaining(byName("Snowdon").id).map((l) => l.id)).toEqual(["nuttalls", "welsh-3000s"]);
   });
 
   it("puts every Welsh 3000 over 3,000 ft", () => {
@@ -74,14 +74,22 @@ describe("the hill data", () => {
     list("dales-30").hillIds.forEach((id) =>
       expect(hillsById.get(id)?.metres).toBeGreaterThanOrEqual(609.6),
     );
-    expect(hills.some((hill) => hill.name === "Nine Standards Rigg")).toBe(false);
+    // It's a Nuttall, so it's in the data, just not on this list.
+    expect(list("dales-30").hillIds).not.toContain(byName("Nine Standards Rigg").id);
   });
 
-  it("has the Yorkshire Three Peaks, all of which are also Dales 30 hills", () => {
-    const peaks = list("yorkshire-three-peaks").hillIds.map((id) => hillsById.get(id)?.name);
-    expect(peaks).toEqual(["Whernside", "Ingleborough", "Pen-y-ghent"]);
-    const dales = new Set(list("dales-30").hillIds);
-    expect(list("yorkshire-three-peaks").hillIds.every((id) => dales.has(id))).toBe(true);
+  it("puts every Nuttall over 2,000 ft and south of the Highlands", () => {
+    list("nuttalls").hillIds.forEach((id) => {
+      expect(hillsById.get(id)?.metres).toBeGreaterThanOrEqual(609.6);
+      // Windy Gyle, on the Scottish border, is the northernmost.
+      expect(hillsById.get(id)?.lat).toBeLessThan(55.5);
+    });
+  });
+
+  it("counts every Welsh 3000 and every Dales 30 hill as a Nuttall", () => {
+    const nuttalls = new Set(list("nuttalls").hillIds);
+    expect(list("welsh-3000s").hillIds.every((id) => nuttalls.has(id))).toBe(true);
+    expect(list("dales-30").hillIds.every((id) => nuttalls.has(id))).toBe(true);
   });
 
   it("carries attribution for the source data", () => {
@@ -98,7 +106,7 @@ describe("listProgress", () => {
     const penYGhent = byName("Pen-y-ghent").id;
     const ticked = new Set([penYGhent]);
 
-    expect(listProgress(list("yorkshire-three-peaks"), ticked)).toEqual({ done: 1, total: 3 });
+    expect(listProgress(list("nuttalls"), ticked)).toEqual({ done: 1, total: 442 });
     expect(listProgress(list("dales-30"), ticked)).toEqual({ done: 1, total: 30 });
     expect(listProgress(list("munros"), ticked)).toEqual({ done: 0, total: 282 });
   });

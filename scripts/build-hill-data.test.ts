@@ -34,8 +34,8 @@ const definitions: ListDefinition[] = [
     expectedCount: 1,
   },
   {
-    id: "yorkshire-three-peaks",
-    name: "Three",
+    id: "welsh-3000s",
+    name: "Welsh",
     region: "",
     description: "",
     source: { kind: "hill-numbers", numbers: [30, 20] },
@@ -57,7 +57,7 @@ describe("buildHillData", () => {
   it("takes classified lists from DoBIH's column and pinned lists from hill numbers", () => {
     expect(data.lists).toEqual({
       munros: [10],
-      "yorkshire-three-peaks": [20, 30],
+      "welsh-3000s": [20, 30],
       "dales-30": [30],
     });
   });

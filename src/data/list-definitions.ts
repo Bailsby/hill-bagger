@@ -2,7 +2,7 @@ import type { ListId } from "./hill-data";
 
 export type ListSource =
   /** A list DoBIH already classifies: members are the rows with a 1 in this column. */
-  | { kind: "dobih-column"; column: "M" | "W" | "E" }
+  | { kind: "dobih-column"; column: "M" | "W" | "N" | "E" }
   /** A list DoBIH doesn't classify, pinned by DoBIH hill number so name variants can't matter. */
   | { kind: "hill-numbers"; numbers: number[] };
 
@@ -39,6 +39,17 @@ export const listDefinitions: ListDefinition[] = [
     expectedCount: 214,
   },
   {
+    id: "nuttalls",
+    name: "Nuttalls",
+    region: "England and Wales",
+    description:
+      "Every hill in England and Wales over 2,000 ft with at least 15 m of drop on all sides, listed by John and Anne Nuttall.",
+    // DoBIH's own classification. Windy Gyle sits on the Scottish border and
+    // counts as English for the list.
+    source: { kind: "dobih-column", column: "N" },
+    expectedCount: 442,
+  },
+  {
     id: "welsh-3000s",
     name: "Welsh 3000s",
     region: "Eryri (Snowdonia)",
@@ -62,14 +73,6 @@ export const listDefinitions: ListDefinition[] = [
       "Peak District hills named after Ethel Haythornthwaite, who campaigned for the national park.",
     source: { kind: "dobih-column", column: "E" },
     expectedCount: 95,
-  },
-  {
-    id: "yorkshire-three-peaks",
-    name: "Yorkshire Three Peaks",
-    region: "Yorkshire Dales",
-    description: "Pen-y-ghent, Whernside and Ingleborough, traditionally walked in a single day.",
-    source: { kind: "hill-numbers", numbers: [2779, 2780, 2783] },
-    expectedCount: 3,
   },
   {
     id: "dales-30",

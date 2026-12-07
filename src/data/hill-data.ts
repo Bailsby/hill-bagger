@@ -4,9 +4,9 @@
 export type ListId =
   | "munros"
   | "wainwrights"
+  | "nuttalls"
   | "welsh-3000s"
   | "ethels"
-  | "yorkshire-three-peaks"
   | "dales-30";
 
 export type Hill = {

@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: "Hill Bagger", template: "%s · Hill Bagger" },
   description:
-    "Progress across the Munros, Wainwrights, Welsh 3000s, Ethels, Yorkshire Three Peaks and Dales 30.",
+    "Progress across the Munros, Wainwrights, Nuttalls, Welsh 3000s, Ethels and Dales 30.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

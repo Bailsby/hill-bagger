@@ -16,7 +16,7 @@ const hill = (id: number, name: string, lat: number, lng: number, listIds: ListI
 
 const benNevis = hill(1, "Ben Nevis [Beinn Nibheis]", 56.797, -5.004, ["munros"], true);
 const scafell = hill(2, "Scafell Pike", 54.454, -3.212, ["wainwrights"]);
-const penYGhent = hill(3, "Pen-y-ghent", 54.155, -2.249, ["yorkshire-three-peaks", "dales-30"], true);
+const penYGhent = hill(3, "Pen-y-ghent", 54.155, -2.249, ["nuttalls", "dales-30"], true);
 const hills = [benNevis, scafell, penYGhent];
 
 const ids = (result: MapHill[]) => result.map((h) => h.id);
@@ -28,7 +28,7 @@ describe("filterMapHills", () => {
 
   it("counts a summit on two lists once, whichever of them is chosen", () => {
     expect(ids(filterMapHills(hills, { lists: new Set(["dales-30"]), show: "all" }))).toEqual([3]);
-    expect(ids(filterMapHills(hills, { lists: new Set(["yorkshire-three-peaks", "dales-30"]), show: "all" }))).toEqual([3]);
+    expect(ids(filterMapHills(hills, { lists: new Set(["nuttalls", "dales-30"]), show: "all" }))).toEqual([3]);
   });
 
   it("narrows to climbed or not yet", () => {

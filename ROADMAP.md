@@ -8,9 +8,9 @@ six lists:
 | ---------------------- | ------------------- | ----- |
 | Munros                 | Scottish Highlands  | 282   |
 | Wainwrights            | Lake District       | 214   |
+| Nuttalls               | England and Wales   | 442   |
 | Welsh 3000s            | Snowdonia / Eryri   | 15    |
 | Ethels                 | Peak District       | 95    |
-| Yorkshire Three Peaks  | Yorkshire Dales     | 3     |
 | Dales 30               | Yorkshire Dales     | 30    |
 
 Counts are indicative. The data, not this table, is the source of truth, and several
@@ -21,8 +21,8 @@ This file records the architectural decisions and their trade-offs. The
 
 ## A tick belongs to the hill, not the list
 
-The lists overlap. Pen-y-ghent is one of the Yorkshire Three Peaks and one of the
-Dales 30. Someone who has climbed it has climbed it for both.
+The lists overlap. Pen-y-ghent is one of the Dales 30 and one of the Nuttalls. Someone
+who has climbed it has climbed it for both.
 
 So the data has two layers:
 
@@ -37,12 +37,12 @@ rather than three ticks to keep in sync.
 
 Heights and positions come from the
 [Database of British and Irish Hills](https://www.hill-bagging.co.uk/dobih/) (DoBIH),
-released under a Creative Commons licence. It classifies Munros, Wainwrights and Ethels
-directly. The Welsh 3000s, the Yorkshire Three Peaks and the Dales 30 are not DoBIH
-lists, so each is defined in this repo as a list of DoBIH hill numbers. Every summit's
-figures therefore come from one survey, whichever list it is reached through.
+released under a Creative Commons licence. It classifies Munros, Wainwrights, Nuttalls
+and Ethels directly. The Welsh 3000s and the Dales 30 are not DoBIH lists, so each is
+defined in this repo as a list of DoBIH hill numbers. Every summit's figures therefore
+come from one survey, whichever list it is reached through.
 
-The data is small (a few hundred summits), so it's generated into a static JSON file by
+The data is small (under a thousand summits), so it's generated into a static JSON file by
 a script and committed. The database holds only what someone did, never the hills
 themselves, and a DoBIH update is a script run plus a reviewable diff.
 
@@ -55,7 +55,7 @@ write data that disagrees. Lists do change: Munros are occasionally promoted or 
 after a resurvey. When that happens, a person should look at the difference rather than
 the data quietly updating.
 
-How the three hand-defined lists were pinned down, against DoBIH v18.6:
+How the two hand-defined lists were pinned down, against DoBIH v18.6:
 
 - **Welsh 3000s**: exactly the Welsh Hewitts over 914.4 m. Castell y Gwynt clears
   the height but is a subsidiary top, not a separate hill.
@@ -63,7 +63,11 @@ How the three hand-defined lists were pinned down, against DoBIH v18.6:
   has no park boundary, so the thirty are pinned by number: DoBIH's Dales Hewitts, less
   Nine Standards Rigg, which lies just outside the park. Published versions name one
   summit either Wether Fell or Drumaldrace, which is the same hill.
-- **Yorkshire Three Peaks**: Whernside, Ingleborough and Pen-y-ghent.
+
+The **Nuttalls** (every hill in England and Wales over 2,000 ft with 15 m of drop) were
+added in December 2026, in place of the Yorkshire Three Peaks. All three peaks are on the
+Dales 30 and the Nuttalls, so that list added nothing a climb didn’t already count towards.
+DoBIH counts 442 Nuttalls in v18.6, including Windy Gyle on the Scottish border.
 
 ## One person's record, public to view
 
@@ -120,7 +124,7 @@ any use, but covers zoom levels 7–16 only; the most detailed levels need a pai
   after 5,000 sessions. OpenTopoMap runs on community servers with known capacity
   problems. The standard OpenStreetMap tiles are street-focused, and their usage policy
   discourages this kind of use.
-- **Why Leaflet.** It's small, mature, and draws the 636 markers on a canvas without
+- **Why Leaflet.** It's small, mature, and draws the 917 markers on a canvas without
   strain. Summits are plain circles, climbed ones filled, so no marker images are needed.
 
 Canvas markers can't be reached by keyboard, so the map has a search box that selects and

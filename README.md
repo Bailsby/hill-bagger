@@ -1,7 +1,7 @@
 # Hill Bagger
 
-A personal record of bagging British hill lists: the Munros, Wainwrights, Welsh
-3000s, Ethels, Yorkshire Three Peaks and Dales 30. Every climb is recorded with its date,
+A personal record of bagging British hill lists: the Munros, Wainwrights,
+Nuttalls, Welsh 3000s, Ethels and Dales 30. Every climb is recorded with its date,
 or just the year, or no date where it isn't remembered, and a hill on several lists
 counts on each of them. The lists and a map of every summit are public to browse; only
 the owner can sign in to record climbs.
@@ -50,7 +50,7 @@ Map tiles are Ordnance Survey's, from the OS Maps API. Contains OS data © Crown
 copyright and database right.
 
 The app uses a generated extract, [`src/data/hills.json`](src/data/hills.json): the
-636 hills on its six lists. To regenerate it from a new DoBIH release:
+917 hills on its six lists. To regenerate it from a new DoBIH release:
 
 1. Download `hillcsv.zip` from the
    [DoBIH downloads page](https://www.hill-bagging.co.uk/dobih/downloads/) and unzip it.
